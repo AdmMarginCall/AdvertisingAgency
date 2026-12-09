@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="container mt-5">
+    <h1>Панель администратора</h1>
+    <p>Добро пожаловать в систему «Рекламное агентство»!</p>
+
+    <hr />
+
+    <h3>Управление системой</h3>
+
+    <div class="list-group">
+        <a asp-controller="Manager"
+           asp-action="Index"
+           class="list-group-item list-group-item-action">
+            Управление менеджерами
+        </a>
+
+        <a asp-controller="AdCategory"
+           asp-action="Index"
+           class="list-group-item list-group-item-action">
+            Управление категориями рекламы
+        </a>
+    </div>
+</div>

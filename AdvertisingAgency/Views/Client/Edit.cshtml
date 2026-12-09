@@ -1,0 +1,85 @@
+﻿@model AdvertisingAgency.Models.Client
+
+@{
+    ViewData["Title"] = "Редактирование клиента";
+}
+
+<h1>Редактирование клиента</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Электронная почта
+                </label>
+
+                <input class="form-control"
+                       value="@Model.User.Email"
+                       readonly />
+
+                <div class="form-text">
+                    Электронная почта используется для входа.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FullName"
+                       class="form-label">ФИО</label>
+
+                <input asp-for="FullName"
+                       class="form-control" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Phone"
+                       class="form-label">Телефон</label>
+
+                <input asp-for="Phone"
+                       class="form-control" />
+
+                <span asp-validation-for="Phone"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address"
+                       class="form-label">Адрес</label>
+
+                <input asp-for="Address"
+                       class="form-control" />
+
+                <span asp-validation-for="Address"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Сохранить изменения
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Отмена
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

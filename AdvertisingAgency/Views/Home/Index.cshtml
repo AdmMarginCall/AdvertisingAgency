@@ -1,0 +1,267 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        border-radius: 18px;
+        padding: 65px 35px;
+        margin-top: 20px;
+        margin-bottom: 35px;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 750;
+    }
+
+    .hero-section p {
+        font-size: 1.15rem;
+        color: #dbeafe;
+        max-width: 700px;
+    }
+
+    .service-card, .dashboard-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 25px;
+        height: 100%;
+        background: white;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .service-card:hover, .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0,0,0,.09);
+    }
+
+    .service-icon {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .section-heading {
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-card h4 {
+        font-weight: 650;
+    }
+
+    .hero-button {
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container">
+
+    <section class="hero-section text-center">
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <h1>Добро пожаловать!</h1>
+
+            <p class="mx-auto mt-3">
+                Рады видеть вас в информационной системе
+                рекламного агентства AdvertisingAgency.
+                Используйте доступные инструменты для работы.
+            </p>
+        }
+        else
+        {
+            <h1>Ваша реклама — наш приоритет!</h1>
+
+            <p class="mx-auto mt-3">
+                AdvertisingAgency — система управления
+                рекламными кампаниями, клиентами и заказами.
+                Мы помогаем организовать рекламные проекты
+                и контролировать их эффективность.
+            </p>
+
+            <div class="mt-4">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-light hero-button me-2">
+                    Войти в систему
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-outline-light hero-button">
+                    Регистрация
+                </a>
+            </div>
+        }
+
+    </section>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <h2 class="section-heading text-center">
+            Панель быстрого доступа
+        </h2>
+
+        <div class="row g-4 mb-5">
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+                        <div class="service-icon">⚙️</div>
+                        <h4>Управление системой</h4>
+                        <p class="text-muted">
+                            Управление сотрудниками и настройками
+                            рекламного агентства.
+                        </p>
+                        <a asp-controller="Admin"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Открыть панель
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+                        <div class="service-icon">👥</div>
+                        <h4>Менеджеры</h4>
+                        <p class="text-muted">
+                            Просмотр и управление сотрудниками
+                            рекламного агентства.
+                        </p>
+                        <a asp-controller="Manager"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Перейти
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="dashboard-card">
+                        <div class="service-icon">📢</div>
+                        <h4>Категории рекламы</h4>
+                        <p class="text-muted">
+                            Управление направлениями
+                            рекламных услуг.
+                        </p>
+                        <a asp-controller="AdCategory"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Перейти
+                        </a>
+                    </div>
+                </div>
+            }
+
+            @if (User.IsInRole("Manager"))
+            {
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="service-icon">👥</div>
+                        <h4>Управление клиентами</h4>
+                        <p class="text-muted">
+                            Просмотр, добавление и редактирование
+                            клиентов агентства.
+                        </p>
+                        <a asp-controller="Client"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Открыть клиентов
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="service-icon">📋</div>
+                        <h4>Рекламные заказы</h4>
+                        <p class="text-muted">
+                            Создание заказов, контроль сроков
+                            и управление статусами кампаний.
+                        </p>
+                        <a asp-controller="AdvertisingOrder"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Открыть заказы
+                        </a>
+                    </div>
+                </div>
+            }
+
+            @if (User.IsInRole("Client"))
+            {
+                <div class="col-md-8 mx-auto">
+                    <div class="dashboard-card text-center">
+                        <div class="service-icon">📊</div>
+                        <h4>Мои рекламные заказы</h4>
+                        <p class="text-muted">
+                            Просматривайте собственные рекламные
+                            кампании, категории, сроки размещения
+                            и текущие статусы заказов.
+                        </p>
+                        <a asp-controller="ClientArea"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            Посмотреть мои заказы
+                        </a>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+
+    <h2 class="section-heading text-center">
+        Направления рекламных услуг
+    </h2>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h4>Интернет-реклама</h4>
+                <p class="text-muted">
+                    Контекстная и таргетированная реклама,
+                    продвижение сайтов и интернет-магазинов.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <div class="service-icon">🏙️</div>
+                <h4>Наружная реклама</h4>
+                <p class="text-muted">
+                    Баннеры, рекламные щиты, билборды
+                    и другие форматы наружного размещения.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <div class="service-icon">📰</div>
+                <h4>Печатная реклама</h4>
+                <p class="text-muted">
+                    Листовки, буклеты, каталоги
+                    и рекламная полиграфическая продукция.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center py-4 mb-3">
+        <h3 class="fw-bold">AdvertisingAgency</h3>
+        <p class="text-muted">
+            Единая система управления рекламными кампаниями.
+        </p>
+    </div>
+
+</div>

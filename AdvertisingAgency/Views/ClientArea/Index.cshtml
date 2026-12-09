@@ -1,0 +1,102 @@
+﻿@model IEnumerable<AdvertisingAgency.Models.AdvertisingOrder>
+@using AdvertisingAgency.Models
+
+@{
+    ViewData["Title"] = "Мои рекламные заказы";
+}
+
+<div class="container mt-4">
+
+    <h1>Мои рекламные заказы</h1>
+
+    <p class="text-muted">
+        Здесь отображается информация о ваших рекламных кампаниях.
+    </p>
+
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            У вас пока нет рекламных заказов.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var order in Model)
+            {
+                <div class="col-md-6 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                @order.Title
+                            </h5>
+
+                            <p class="text-muted">
+                                @order.Description
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Категория:</strong>
+                                @order.AdCategory.Name
+                            </p>
+
+                            <p>
+                                <strong>Начало:</strong>
+                                @order.StartDate.ToString("dd.MM.yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Окончание:</strong>
+                                @order.EndDate.ToString("dd.MM.yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Статус:</strong>
+
+                                @switch (order.Status)
+                                {
+                                    case OrderStatus.New:
+                                        <span class="badge bg-secondary">
+                                            Новый
+                                        </span>
+                                        break;
+
+                                    case OrderStatus.Active:
+                                        <span class="badge bg-success">
+                                            Активный
+                                        </span>
+                                        break;
+
+                                    case OrderStatus.Completed:
+                                        <span class="badge bg-primary">
+                                            Завершён
+                                        </span>
+                                        break;
+
+                                    case OrderStatus.Cancelled:
+                                        <span class="badge bg-danger">
+                                            Отменён
+                                        </span>
+                                        break;
+                                }
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
